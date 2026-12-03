@@ -9,6 +9,7 @@ class CiTools < Formula
   homepage "https://github.com/#{REPO}"
   license "MIT"
 
+  depends_on "bash" # validate-action-pins needs 4+; macOS ships 3.2
   depends_on "curl"
   depends_on "jq"
 
