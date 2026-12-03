@@ -45,6 +45,9 @@ class KeystoneCli < Formula
   end
 
   test do
-    system bin/"keystone-cli", "--version"
+    # The default host builder watches config through FSEvents, which brew's sandbox blocks.
+    with_env(DOTNET_hostBuilder__reloadConfigOnChange: "false") do
+      system bin/"keystone-cli", "--version"
+    end
   end
 end
