@@ -8,7 +8,7 @@
   // Formulas move through update-formula.yml, not here.
   "enabledManagers": ["github-actions", "custom.regex", "dockerfile"],
 
-  "dependencyDashboard": true,
+  "dependencyDashboard": { "enabled": true },
 
   // Commit subjects here are plain imperative sentences.
   "semanticCommits": "disabled",
