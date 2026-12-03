@@ -55,7 +55,18 @@ jobs:
       - run: brew test-bot --only-setup
 
       - run: brew test-bot --only-tap-syntax
-      - run: brew test-bot --only-formulae
+      # Every formula, every PR: brew and runner updates break them with no
+      # change here.
+      - name: Test formulae
+        run: |
+          formulae="$(brew tap-info --json knight-owl-dev/tap | jq -r '.[0].formula_names | join(",")')"
+          brew test-bot --only-formulae --testing-formulae="${formulae}"
+
+      # test-bot ignores failures of unbottled formulae, and this tap bottles none.
+      - name: Fail on ignored steps
+        run: |
+          cat steps_output.txt
+          grep -qx 'All steps passed!' steps_output.txt
 
       - name: Upload bottles as artifact
         if: always()
