@@ -1,7 +1,9 @@
 require_relative "../Manifests/ci-tools"
+require_relative "../lib/release_asset"
 
 class CiTools < Formula
   include CiToolsManifest
+  extend ReleaseAsset
 
   desc "CI/CD tools for GitHub Actions workflows"
   homepage "https://github.com/#{REPO}"
@@ -12,22 +14,22 @@ class CiTools < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/#{REPO}/releases/download/#{TAG_PREFIX}#{VERSION}/#{format(ASSET_TEMPLATE, version: VERSION, platform: "osx-arm64")}"
+      url asset_url("osx-arm64")
       sha256 SHA256["osx-arm64"]
     end
     on_intel do
-      url "https://github.com/#{REPO}/releases/download/#{TAG_PREFIX}#{VERSION}/#{format(ASSET_TEMPLATE, version: VERSION, platform: "osx-x64")}"
+      url asset_url("osx-x64")
       sha256 SHA256["osx-x64"]
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/#{REPO}/releases/download/#{TAG_PREFIX}#{VERSION}/#{format(ASSET_TEMPLATE, version: VERSION, platform: "linux-arm64")}"
+      url asset_url("linux-arm64")
       sha256 SHA256["linux-arm64"]
     end
     on_intel do
-      url "https://github.com/#{REPO}/releases/download/#{TAG_PREFIX}#{VERSION}/#{format(ASSET_TEMPLATE, version: VERSION, platform: "linux-x64")}"
+      url asset_url("linux-x64")
       sha256 SHA256["linux-x64"]
     end
   end

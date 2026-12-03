@@ -68,7 +68,8 @@ for testability and reuse.
 **Example** (from `scripts/update-formula-many.sh`):
 
 ```bash
-validate_formula_name() {
+validate_formula_name()
+{
   local name="${1}"
   if [[ ! "${name}" =~ ^[A-Za-z0-9-]+$ ]]
   then
@@ -186,7 +187,8 @@ pre-release suffix (e.g., `-alpha`, `-rc.1`). Build metadata (`+build`) is not s
 **Example - Formula name validation** (from `scripts/update-formula-many.sh`):
 
 ```bash
-validate_formula_name() {
+validate_formula_name()
+{
   local name="${1}"
   if [[ ! "${name}" =~ ^[A-Za-z0-9-]+$ ]]
   then
@@ -199,7 +201,8 @@ validate_formula_name() {
 **Example - Version validation** (from `scripts/update-formula-many.sh`):
 
 ```bash
-validate_version() {
+validate_version()
+{
   local version="${1}"
   if [[ ! "${version}" =~ ^[0-9]+(\.[0-9]+){1,3}(-[0-9A-Za-z]+([.-][0-9A-Za-z]+)*)?$ ]]
   then
