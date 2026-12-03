@@ -10,6 +10,7 @@ This is a Homebrew tap for Knight-Owl-Dev packages.
 - `docs/how-to/` - Guides for common tasks
 - `Formula/` - Homebrew formula files (static logic)
 - `Manifests/` - Auto-generated version and checksum data
+- `lib/` - Ruby shared by formulas
 - `scripts/` - Development and automation scripts
 
 ## Common Commands
@@ -34,15 +35,15 @@ brew audit --strict --online Formula/keystone-cli.rb
 
 ### Makefile Targets
 
-| Target          | Description                                            |
-| --------------- | ------------------------------------------------------ |
-| `lint`          | Run all linters (brew style, actionlint, markdownlint) |
-| `lint-brew`     | Check Ruby style in Formula/, Manifests/, scripts/     |
-| `lint-action`   | Check GitHub Actions workflow syntax                   |
-| `lint-md`       | Check Markdown files                                   |
-| `lint-fix`      | Auto-fix brew style and markdownlint issues            |
-| `lint-brew-fix` | Auto-fix brew style issues                             |
-| `lint-md-fix`   | Auto-fix markdownlint issues                           |
+| Target          | Description                                              |
+| --------------- | -------------------------------------------------------- |
+| `lint`          | Run all linters (brew style, actionlint, markdownlint)   |
+| `lint-brew`     | Check Ruby style in Formula/, Manifests/, lib/, scripts/ |
+| `lint-action`   | Check GitHub Actions workflow syntax                     |
+| `lint-md`       | Check Markdown files                                     |
+| `lint-fix`      | Auto-fix brew style and markdownlint issues              |
+| `lint-brew-fix` | Auto-fix brew style issues                               |
+| `lint-md-fix`   | Auto-fix markdownlint issues                             |
 
 ## Adding or Updating a Formula
 

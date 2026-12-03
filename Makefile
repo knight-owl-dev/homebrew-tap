@@ -9,7 +9,7 @@ help: ## Show this help
 lint: $(filter-out $(SKIP),$(LINT_TARGETS)) ## Run all linters
 
 lint-brew: ## Check Ruby style (brew style)
-	brew style Formula/ Manifests/ scripts/
+	brew style Formula/ Manifests/ lib/ scripts/
 	@echo "OK"
 
 lint-action: ## Check GitHub Actions (actionlint, validate-action-pins)
@@ -25,7 +25,7 @@ lint-md: ## Check Markdown (markdownlint)
 lint-fix: lint-brew-fix lint-md-fix ## Fix all auto-fixable issues
 
 lint-brew-fix: ## Fix Ruby style issues
-	brew style --fix Formula/ Manifests/ scripts/
+	brew style --fix Formula/ Manifests/ lib/ scripts/
 	@echo "OK"
 
 lint-md-fix: ## Fix Markdown issues
