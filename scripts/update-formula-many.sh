@@ -17,7 +17,8 @@ REPO_DIR="$(dirname "${SCRIPT_DIR}")"
 MANIFESTS_DIR="${REPO_DIR}/Manifests"
 
 # Get current version from a manifest file
-get_current_version() {
+get_current_version()
+{
   local manifest_file="$1"
   local output
   output=$(grep -E '^\s*VERSION\s*=' "${manifest_file}" || true)
@@ -26,7 +27,8 @@ get_current_version() {
 }
 
 # Get latest version from GitHub releases
-get_latest_version() {
+get_latest_version()
+{
   local manifest_file="$1"
   local repo tag_prefix tag_name version output
 
@@ -55,7 +57,8 @@ get_latest_version() {
 }
 
 # Validate formula name (alphanumeric and hyphens only)
-validate_formula_name() {
+validate_formula_name()
+{
   local name="$1"
   if [[ ! "${name}" =~ ^[A-Za-z0-9-]+$ ]]
   then
@@ -67,7 +70,8 @@ validate_formula_name() {
 # Validate version string.
 # Supports 2-4 numeric segments to match common upstream tag formats
 # (e.g., 1.0, 1.2.3, 1.2.3.4), with optional pre-release suffix like -alpha or -rc.1.
-validate_version() {
+validate_version()
+{
   local version="$1"
   if [[ ! "${version}" =~ ^[0-9]+(\.[0-9]+){1,3}(-[0-9A-Za-z]+([.-][0-9A-Za-z]+)*)?$ ]]
   then
@@ -77,7 +81,8 @@ validate_version() {
 }
 
 # Parse a formula spec (formula or formula:version)
-parse_spec() {
+parse_spec()
+{
   local spec="$1"
   local formula version
 
@@ -94,7 +99,8 @@ parse_spec() {
 }
 
 # Update a single formula
-update_formula() {
+update_formula()
+{
   local formula="$1"
   local version="$2"
   local manifest_file="${MANIFESTS_DIR}/${formula}.rb"
@@ -134,7 +140,8 @@ update_formula() {
 }
 
 # Main logic
-main() {
+main()
+{
   local formulas=()
 
   if [[ $# -eq 0 ]]

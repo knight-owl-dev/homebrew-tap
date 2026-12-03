@@ -17,7 +17,8 @@ BACKUP_DIR="/tmp/homebrew-tap.bak"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(dirname "${SCRIPT_DIR}")"
 
-status() {
+status()
+{
   echo "Tap directory: ${TAP_DIR}"
   if [[ -L "${TAP_DIR}" ]]
   then
@@ -54,7 +55,8 @@ status() {
   fi
 }
 
-enable() {
+enable()
+{
   if [[ -L "${TAP_DIR}" ]]
   then
     echo "Already in development mode"
@@ -86,7 +88,8 @@ enable() {
   echo "Run 'brew reinstall --build-from-source keystone-cli' to test changes."
 }
 
-disable() {
+disable()
+{
   if [[ ! -L "${TAP_DIR}" ]]
   then
     echo "Not in development mode"

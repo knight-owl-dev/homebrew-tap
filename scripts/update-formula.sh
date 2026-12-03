@@ -18,7 +18,8 @@ set -e
 #   - Release must include checksums.txt with SHA256 hashes
 
 # Cross-platform sed in-place edit (macOS requires '', Linux doesn't)
-sed_inplace() {
+sed_inplace()
+{
   if [[ "${OSTYPE}" == darwin* ]]
   then
     sed -i '' "$@"
