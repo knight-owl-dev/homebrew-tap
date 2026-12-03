@@ -8,7 +8,7 @@ This repository follows Homebrew's shell style for all shell code, including wor
 Homebrew enforces style via `brew style`, which uses
 [shfmt](https://github.com/Homebrew/brew/blob/master/Library/Homebrew/utils/shfmt.sh) and
 [shellcheck](https://www.shellcheck.net/) under the hood.
-Run `brew style --fix scripts/` before committing shell script changes.
+Run `make lint-brew-fix` before committing shell script changes.
 
 Key style requirements:
 

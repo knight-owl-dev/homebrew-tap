@@ -7,6 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 This is a Homebrew tap for Knight-Owl-Dev packages.
 
 - `artifacts/` - Local intermediate files (gitignored)
+- `docker/lint/` - Image `make lint-brew` runs `brew style` in
 - `docs/how-to/` - Guides for common tasks
 - `Formula/` - Homebrew formula files (static logic)
 - `Manifests/` - Auto-generated version and checksum data
@@ -16,7 +17,7 @@ This is a Homebrew tap for Knight-Owl-Dev packages.
 ## Common Commands
 
 ```bash
-# Run all linters (mirrors CI)
+# Run all linters (mirrors CI; lint-brew needs Docker)
 make lint
 
 # Auto-fix linting issues where possible
@@ -35,15 +36,15 @@ brew audit --strict --online Formula/keystone-cli.rb
 
 ### Makefile Targets
 
-| Target          | Description                                              |
-| --------------- | -------------------------------------------------------- |
-| `lint`          | Run all linters (brew style, actionlint, markdownlint)   |
-| `lint-brew`     | Check Ruby style in Formula/, Manifests/, lib/, scripts/ |
-| `lint-action`   | Check GitHub Actions workflow syntax                     |
-| `lint-md`       | Check Markdown files                                     |
-| `lint-fix`      | Auto-fix brew style and markdownlint issues              |
-| `lint-brew-fix` | Auto-fix brew style issues                               |
-| `lint-md-fix`   | Auto-fix markdownlint issues                             |
+| Target          | Description                                            |
+| --------------- | ------------------------------------------------------ |
+| `lint`          | Run all linters (brew style, actionlint, markdownlint) |
+| `lint-brew`     | Check Ruby and shell style (brew style, in Docker)     |
+| `lint-action`   | Check GitHub Actions workflow syntax                   |
+| `lint-md`       | Check Markdown files                                   |
+| `lint-fix`      | Auto-fix brew style and markdownlint issues            |
+| `lint-brew-fix` | Auto-fix brew style issues                             |
+| `lint-md-fix`   | Auto-fix markdownlint issues                           |
 
 ## Adding or Updating a Formula
 
@@ -91,11 +92,7 @@ set -euo pipefail
 
 See [docs/how-to/security.md](docs/how-to/security.md) for when `set -e` alone is acceptable.
 
-Use `brew style --fix` for formatting (not standalone shfmt):
-
-```bash
-brew style --fix scripts/
-```
+Use `make lint-brew-fix` for formatting (not standalone shfmt or host `brew style`, which reports false offenses against the installed tap clone).
 
 ## CI/CD
 
