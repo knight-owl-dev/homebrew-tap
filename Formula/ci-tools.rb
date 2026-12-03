@@ -9,11 +9,12 @@ class CiTools < Formula
   homepage "https://github.com/#{REPO}"
   license "MIT"
 
-  depends_on "bash" # validate-action-pins needs 4+; macOS ships 3.2
   depends_on "curl"
   depends_on "jq"
 
   on_macos do
+    depends_on "bash" # validate-action-pins needs 4+; macOS ships 3.2
+
     on_arm do
       url asset_url("osx-arm64")
       sha256 SHA256["osx-arm64"]
