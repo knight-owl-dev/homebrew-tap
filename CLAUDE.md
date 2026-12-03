@@ -22,17 +22,9 @@ make lint
 
 # Auto-fix linting issues where possible
 make lint-fix
-
-# Validate formula syntax
-brew test-bot --only-tap-syntax
-
-# Test a formula locally (downloads, builds, runs test block)
-brew install --build-from-source Formula/keystone-cli.rb
-brew test keystone-cli
-
-# Audit a formula for style issues
-brew audit --strict --online Formula/keystone-cli.rb
 ```
+
+Formula checks run against the checkout under dev-tap; see [Local Development](#local-development).
 
 ### Makefile Targets
 
@@ -77,7 +69,16 @@ To test formula changes locally, use the dev-tap script to point Homebrew at you
 ./scripts/dev-tap.sh status   # Check current tap configuration
 ```
 
-While enabled, run `brew reinstall --build-from-source keystone-cli` to test changes.
+Check a formula between `enable` and `disable`. These are brew developer commands, which turn developer mode on for good; `disable` turns it back off:
+
+```bash
+./scripts/dev-tap.sh enable
+brew test-bot --only-tap-syntax  # style, readall, audit
+brew reinstall --build-from-source keystone-cli
+brew test keystone-cli
+brew audit --strict --online keystone-cli
+./scripts/dev-tap.sh disable
+```
 
 ## Shell Script Conventions
 
