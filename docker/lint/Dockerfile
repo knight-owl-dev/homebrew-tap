@@ -1,6 +1,6 @@
 # `make lint-brew` image: the tap is mounted at its installed path at run time,
 # so brew indexes it alone, as in CI.
-FROM ghcr.io/homebrew/brew:7.0.19@sha256:9c75f048be6efcf13d0857d137a185e09a6f730e934ab040c75c80fe9acc4c49
+FROM ghcr.io/homebrew/brew:7.0.20@sha256:64f93ba5bd4296e482c2368f1063c83676cabee77d31f096f9b7e1cf7f0867fc
 
 ENV HOMEBREW_DEVELOPER=1 \
     HOMEBREW_NO_ANALYTICS=1 \
