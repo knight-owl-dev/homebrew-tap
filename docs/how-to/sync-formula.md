@@ -34,6 +34,8 @@ grep 'VERSION =' Manifests/keystone-cli.rb
 gh release list --repo knight-owl-dev/keystone-cli --limit 1
 ```
 
+A monorepo release (devops) ships only the formulas it rebuilt; its `versions.json` names each formula's latest version, and `update-formula-many.sh` prefers it over the tag.
+
 ## Full Update Workflow
 
 ### 1. Update the Manifest
