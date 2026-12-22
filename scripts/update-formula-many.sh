@@ -27,11 +27,14 @@ get_current_version()
   echo "${output%\"*}"
 }
 
-# Get latest version from GitHub releases
+# Get latest version from GitHub releases. A monorepo release (devops) ships
+# only the formulas it rebuilt, so its versions.json, when present, outranks its tag.
 get_latest_version()
 {
   local manifest_file="$1"
-  local repo tag_prefix tag_name version output
+  local formula repo tag_prefix tag_name versions_url release version output
+
+  formula=$(basename "${manifest_file}" .rb)
 
   output=$(grep -E '^\s*REPO\s*=' "${manifest_file}" || true)
   repo="${output#*\"}"
@@ -47,13 +50,32 @@ get_latest_version()
     return 1
   fi
 
-  tag_name=$(gh release view --repo "${repo}" --json tagName --jq '.tagName' 2>/dev/null) || {
+  if ! release=$(gh release view --repo "${repo}" --json tagName,assets \
+    --jq '[.tagName, ([.assets[] | select(.name == "versions.json") | .apiUrl] | first // "")] | @tsv' 2>/dev/null)
+  then
     echo "Error: Failed to fetch latest release from ${repo}" >&2
     return 1
-  }
+  fi
+  IFS=$'\t' read -r tag_name versions_url <<<"${release}"
 
-  # Strip tag prefix to get version
-  version="${tag_name#"${tag_prefix}"}"
+  if [[ -z "${versions_url}" ]]
+  then
+    # Strip tag prefix to get version
+    echo "${tag_name#"${tag_prefix}"}"
+    return 0
+  fi
+
+  if ! version=$(gh api -H 'Accept: application/octet-stream' "${versions_url}" \
+    --jq ".[\"${formula}\"] // empty")
+  then
+    echo "Error: Failed to fetch versions.json of ${repo} ${tag_name}" >&2
+    return 1
+  fi
+  if [[ -z "${version}" ]]
+  then
+    echo "Error: versions.json of ${repo} ${tag_name} lists no ${formula}" >&2
+    return 1
+  fi
   echo "${version}"
 }
 
