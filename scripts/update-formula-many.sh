@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 set -euo pipefail
-shopt -s inherit_errexit
 
 # Update one or more formulas to specified or latest versions
 #
@@ -137,13 +136,14 @@ update_formula()
 
   # Get current version
   local current_version
+  # shellcheck disable=SC2311
   current_version=$(get_current_version "${manifest_file}")
 
   # If no version specified, get latest
   if [[ -z "${version}" ]]
   then
     echo "Fetching latest version for ${formula}..."
-    # shellcheck disable=SC2310
+    # shellcheck disable=SC2310,SC2311
     version=$(get_latest_version "${manifest_file}") || return 1
   fi
 
@@ -193,6 +193,7 @@ main()
     for spec in "$@"
     do
       local parsed
+      # shellcheck disable=SC2311
       parsed=$(parse_spec "${spec}")
       read -r formula version <<<"${parsed}"
       # shellcheck disable=SC2310
@@ -213,6 +214,7 @@ main()
   for spec in "${formulas[@]}"
   do
     local parsed
+    # shellcheck disable=SC2311
     parsed=$(parse_spec "${spec}")
     read -r formula version <<<"${parsed}"
     echo "----------------------------------------"
