@@ -36,7 +36,7 @@ jobs:
 
       - name: Set up Homebrew
         id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        uses: Homebrew/actions/setup-homebrew@8cb84bb24421587dec8b6428eaff69339e71b29c # 2026.12.28.1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -63,10 +63,11 @@ jobs:
           brew test-bot --only-formulae --testing-formulae="${formulae}"
 
       # test-bot ignores failures of unbottled formulae, and this tap bottles none.
+      # Its success line ends in ! or . depending on brew version.
       - name: Fail on ignored steps
         run: |
           cat steps_output.txt
-          grep -qx 'All steps passed!' steps_output.txt
+          grep -qx 'All steps passed[.!]' steps_output.txt
 
       - name: Upload bottles as artifact
         if: always()
