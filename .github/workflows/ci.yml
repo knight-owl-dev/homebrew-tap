@@ -63,10 +63,11 @@ jobs:
           brew test-bot --only-formulae --testing-formulae="${formulae}"
 
       # test-bot ignores failures of unbottled formulae, and this tap bottles none.
+      # Its success line ends in ! or . depending on brew version.
       - name: Fail on ignored steps
         run: |
           cat steps_output.txt
-          grep -qx 'All steps passed!' steps_output.txt
+          grep -qx 'All steps passed[.!]' steps_output.txt
 
       - name: Upload bottles as artifact
         if: always()
